@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Практична робота 8 - Доступне модальне вікно</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="main-content">
+      <h1>Мій особистий кабінет</h1>
+      <p>Тут відображається ваша основна інформація.</p>
+
+      <button id="open-dialog-btn" aria-haspopup="dialog" class="btn-primary">
+        Редагувати профіль
+      </button>
+    </main>
+
+    <div id="modal-overlay" class="modal-overlay" hidden>
+      <div
+        id="modal-container"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        aria-describedby="modal-description"
+        tabindex="-1"
+      >
+        <div class="modal-content">
+          <h2 id="modal-title">Редагування профілю</h2>
+          <p id="modal-description">
+            Будь ласка, введіть свої дані. Натисніть ESC для скасування.
+          </p>
+
+          <form id="modal-form">
+            <div class="field">
+              <label for="username">Ім'я:</label>
+              <input type="text" id="username" name="username" />
+            </div>
+
+            <div class="field">
+              <label for="email">Email:</label>
+              <input type="email" id="email" name="email" />
+            </div>
+
+            <div class="button-group">
+              <button type="submit" class="btn-save">Зберегти</button>
+              <button type="button" id="close-btn" class="btn-close">
+                Скасувати
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
